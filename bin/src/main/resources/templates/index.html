@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      th:replace="~{layout :: layout(~{:: #content})}">
+    <head>
+    </head>
+    <body>
+        <section id="content">
+            <h2 th:text="#{home.welcome}">Willkommen zu unserem Videoshop.</h2>
+            <p sec:authorize="isAuthenticated()" th:text="${'Hallo ' + #authentication?.name}">Hallo Nutzer</p>
+        </section>
+    </body>
+</html>
